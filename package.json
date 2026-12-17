@@ -1,0 +1,39 @@
+{
+  "name": "devflow-ai",
+  "version": "1.0.0",
+  "description": "GitHub pull request reviewer that maps changed functions to their callers (Tree-sitter) and verifies AI findings against the source",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js",
+    "test:legacy": "node test/legacy/test-callSites.js && node test/legacy/test-crossFileCallSites.js && node test/legacy/test-contextBudget.js && node test/legacy/test-module-resolution.js",
+    "check": "npm test && npm run test:legacy",
+    "review": "node scripts/review-pr.js"
+  },
+  "keywords": [
+    "code-review",
+    "github",
+    "tree-sitter",
+    "ast",
+    "nodejs",
+    "express",
+    "llm"
+  ],
+  "author": "Janani <https://github.com/Janani0708>",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "tree-sitter": "^0.25.1",
+    "tree-sitter-javascript": "^0.25.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Janani0708/DevFlow-AI.git"
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="DevFlow AI reviews GitHub pull requests with AST-aware change impact analysis and evidence-verified findings." />
+  <title>DevFlow AI — Evidence-backed PR reviews</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">D<span>·</span></span><span>devflow<span class="brand-light">.ai</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#review"><span class="nav-icon">⌁</span> PR review</a>
+      <a class="nav-item" href="#how-it-works"><span class="nav-icon">◈</span> How it works</a>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-dot" id="api-dot"></span><div><strong id="api-status">Checking services</strong><small>Analysis engine</small></div></div>
+        <div class="sidebar-foot">PERSONAL PROJECT<br/><span>Evidence over guesswork.</span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="review">
+      <header class="topbar"><div class="crumb">Workspace <span>/</span> <b>PR review</b></div><div class="top-right"><span class="top-pill"><i></i> AST-powered analysis</span><a class="github-link" href="https://github.com/Janani0708/DevFlow-AI" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> INTELLIGENT CODE REVIEW</div>
+        <h1>Review PRs with <em>context.</em></h1>
+        <p class="hero-copy">Understand what changed, what it affects, and whether the evidence supports a real issue.</p>
+        <form class="review-form" id="review-form">
+          <div class="input-wrap"><span class="input-github">⌘</span><input id="pr-url" type="url" autocomplete="url" placeholder="Paste a GitHub pull request URL…" required aria-label="GitHub pull request URL" /><button type="submit" id="review-btn"><span>Analyze PR</span><span class="button-arrow">→</span></button></div>
+          <div class="form-hint"><span class="lock">⌑</span> Public GitHub pull requests · Private repositories require a GitHub token</div>
+        </form>
+      </section>
+
+      <section class="results hidden" id="results" aria-live="polite">
+        <div class="section-heading"><div><div class="eyebrow">ANALYSIS REPORT</div><h2 id="pr-title">Pull request review</h2><p id="pr-subtitle"></p></div><a id="pr-open" class="outline-link" href="#" target="_blank" rel="noreferrer">View on GitHub ↗</a></div>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="tabs" role="tablist"><button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="impact">Change impact</button><button class="tab" data-tab="files">Changed files</button><button class="tab" data-tab="findings">AI findings <span id="finding-count" class="tab-count">0</span></button></div>
+        <div class="tab-panel" id="tab-overview"></div><div class="tab-panel hidden" id="tab-impact"></div><div class="tab-panel hidden" id="tab-files"></div><div class="tab-panel hidden" id="tab-findings"></div>
+      </section>
+
+      <section class="empty-state" id="empty-state"><div class="empty-graphic"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="code-window"><div class="window-dots"><i></i><i></i><i></i></div><div class="code-lines"><span class="line long"></span><span class="line mid"></span><span class="line short accent"></span><span class="line long muted"></span></div><div class="scan-mark">✓</div></div></div><h3>Your next review starts here.</h3><p>Paste a pull request URL above. DevFlow maps changed functions to their callers, then checks every AI finding against source evidence.</p><div class="feature-row"><span>01 <b>Parse the diff</b></span><span>02 <b>Trace impact</b></span><span>03 <b>Verify findings</b></span></div></section>
+
+      <section class="how-section" id="how-it-works"><div class="eyebrow">UNDER THE HOOD</div><h2>Not another code summarizer.</h2><p class="how-copy">DevFlow builds a map of the code around your change, so reviews have context—not just a diff.</p><div class="how-grid"><article><span class="how-number">01</span><div class="how-icon">⌘</div><h3>Diff-aware parsing</h3><p>Tree-sitter maps added lines to their containing functions instead of treating every changed line in isolation.</p></article><article><span class="how-number">02</span><div class="how-icon">⌁</div><h3>Dependency impact</h3><p>Resolve local imports and call sites to identify direct and indirect callers affected by a change.</p></article><article><span class="how-number">03</span><div class="how-icon">✓</div><h3>Evidence verification</h3><p>AI findings are checked against the exact analyzed source snapshot. Unsupported claims are rejected.</p></article></div></section>
+      <footer><span>DEVFLOW AI <b>·</b> EVIDENCE-BACKED PR REVIEWER</span><span>Built by Janani · SASTRA</span></footer>
+    </main>
+  </div>
+  <div class="toast hidden" id="toast" role="alert"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
