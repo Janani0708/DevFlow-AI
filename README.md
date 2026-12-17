@@ -1,8 +1,13 @@
 # DevFlow AI
 
-A pull request reviewer for GitHub. You paste a PR link, and it works out **which functions changed, who calls them, and what could break**. If you add an OpenAI key, it also asks an LLM for review findings, but every finding is checked against the real source code before it is shown.
+A pull request reviewer for GitHub. You paste a PR link, and it works out **which functions changed, who calls them, and what could break**. If you add an AI provider API key, it also asks an LLM for review findings, but every finding is checked against the real source code before it is shown.
 
 [![CI](https://github.com/Janani0708/DevFlow-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Janani0708/DevFlow-AI/actions)
+
+![DevFlow AI dashboard](docs/screenshot.png)
+
+![DevFlow AI impact analysis](docs/impact.png)
+
 
 > Personal project (JavaScript only for now). It is not a replacement for tests, CI or a human reviewer.
 
@@ -57,6 +62,16 @@ Open http://localhost:5000 and paste a PR URL like `https://github.com/owner/rep
 
 You can also run it from the terminal: `npm run review -- <pr-url>` prints the JSON report.
 
+### Using Google Gemini (free tier) instead of OpenAI
+
+Any OpenAI-compatible endpoint works. In `.env` set:
+
+```env
+OPENAI_API_KEY=<your Gemini key>
+OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+OPENAI_MODEL=<model name from Google AI Studio>
+```
+
 ## API
 
 | Method | Route | What it returns |
@@ -95,6 +110,8 @@ npm run check       # both (this is what CI runs)
 ```
 
 The GitHub pipeline is tested with mocked responses and the AI call is tested against mocked provider output. I have not benchmarked the AI findings on a large set of real PRs yet.
+
+I also ran it end-to-end on a demo PR where `price * quantity` was changed to `price + quantity`. DevFlow flagged it, traced the callers (`generateBill`, `displayBill`), and the finding passed evidence verification (see screenshots above).
 
 ## Limitations
 
