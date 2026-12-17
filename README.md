@@ -4,9 +4,9 @@ A pull request reviewer for GitHub. You paste a PR link, and it works out **whic
 
 [![CI](https://github.com/Janani0708/DevFlow-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Janani0708/DevFlow-AI/actions)
 
-![DevFlow AI dashboard](docs/screenshot.png)
+![DevFlow AI dashboard](docs/Screenshot.png)
 
-![DevFlow AI impact analysis](docs/impact.png)
+![DevFlow AI impact analysis](docs/Impact.png)
 
 
 > Personal project (JavaScript only for now). It is not a replacement for tests, CI or a human reviewer.
