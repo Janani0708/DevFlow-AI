@@ -4,6 +4,8 @@ A pull request reviewer for GitHub. You paste a PR link, and it works out **whic
 
 [![CI](https://github.com/Janani0708/DevFlow-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Janani0708/DevFlow-AI/actions)
 
+**Live demo:** https://devflow-ai-6go2.onrender.com/ (free hosting, so the first load can take about a minute; AI findings are turned off on the public demo)
+
 ![DevFlow AI dashboard](docs/Screenshot.png)
 
 ![DevFlow AI impact analysis](docs/Impact.png)
